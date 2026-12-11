@@ -1,0 +1,3 @@
+{"name":"Scam Shield","short_name":"Scam Shield","start_url":"./","display":"standalone","background_color":"#eef2f8","theme_color":"#0b1b3a",
+ "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],
+ "share_target":{"action":"./","method":"GET","params":{"title":"title","text":"text","url":"url"}}}

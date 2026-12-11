@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b3a">
+<title>Scam Shield — is this message a scam?</title>
+<meta name="description" content="Paste any SMS, WhatsApp message, email or link. Scam Shield points at every trick in it and tells you what to do. Works offline. Nothing leaves your phone.">
+<meta property="og:title" content="Scam Shield — is this message a scam?">
+<meta property="og:description" content="Paste a suspicious message. See every trick in it, in plain words. Nothing leaves your phone.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><span class="shield" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.5 3.4 9.7 8 11 4.6-1.3 8-5.5 8-11V5z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#0b1b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Scam Shield</a>
+  <nav><button class="tab on" data-tab="check">Check a message</button><button class="tab" data-tab="quiz">Spot the scam</button></nav>
+</header>
+
+<main>
+  <section id="check" class="pane">
+    <div class="intro">
+      <h1>Got a strange message?<br><span>Paste it here before you tap anything.</span></h1>
+      <p>Scam Shield reads it on your phone and points at every trick, in plain words. Nothing is sent anywhere, so it's safe to paste anything.</p>
+    </div>
+
+    <div class="box">
+      <textarea id="msg" rows="6" placeholder="Paste the SMS, WhatsApp message, email or link here…" spellcheck="false"></textarea>
+      <div class="box-bar">
+        <button class="ghost" id="pasteBtn">📋 Paste</button>
+        <button class="ghost" id="clearBtn" hidden>Clear</button>
+        <button class="go" id="goBtn">Check it</button>
+      </div>
+    </div>
+    <div class="samples"><span>Or try one:</span><div id="samples"></div></div>
+
+    <div id="result" class="result" hidden aria-live="polite">
+      <div class="verdict" id="verdict">
+        <div class="meter"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 62a50 50 0 0 1 100 0" class="m-track"/><path d="M10 62a50 50 0 0 1 100 0" class="m-bar" id="mBar"/></svg><b id="mScore">0</b></div>
+        <div><p class="v-k" id="vKicker">Verdict</p><h2 id="vTitle">Looks like a scam</h2><p id="vSub"></p></div>
+      </div>
+
+      <div class="card">
+        <h3>The message, with the tricks marked <small>Tap a mark to see why</small></h3>
+        <div class="marked" id="marked"></div>
+        <div class="explain" id="explain" hidden></div>
+      </div>
+
+      <div class="card" id="whyCard">
+        <h3 id="whyH">What gave it away</h3>
+        <ul class="whys" id="whys"></ul>
+      </div>
+
+      <div class="card" id="linkCard" hidden>
+        <h3>The links in it</h3>
+        <ul class="links" id="links"></ul>
+      </div>
+
+      <div class="card todo" id="todoCard">
+        <h3>What to do now</h3>
+        <ol id="todo"></ol>
+        <div class="help" id="help">
+          <a href="tel:1930" class="call">📞 Call 1930<small>National cyber fraud helpline (India), if you've lost money</small></a>
+          <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener" class="call">🛡️ cybercrime.gov.in<small>Report the fraud online</small></a>
+          <a href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener" class="call">📵 Chakshu (Sanchar Saathi)<small>Report a fraud call, SMS or WhatsApp number</small></a>
+        </div>
+      </div>
+
+      <button class="share" id="shareBtn">📣 Warn your family about this one</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="pane" hidden>
+    <div class="intro">
+      <h1>Spot the scam<br><span>Ten real-style messages. Scam or genuine?</span></h1>
+      <p>Play it with your parents. It's the fastest way to learn the tricks.</p>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-top"><span id="qNum">1 / 10</span><span id="qScore">Score 0</span></div>
+      <div class="q-from" id="qFrom">VM-SBIBNK</div>
+      <div class="q-msg" id="qMsg"></div>
+      <div class="q-btns" id="qBtns"><button class="q-b scam" data-a="scam">🚩 Scam</button><button class="q-b real" data-a="real">✅ Genuine</button></div>
+      <div class="q-ans" id="qAns" hidden></div>
+    </div>
+  </section>
+</main>
+
+<footer>Rules-based checks that run on your device. A clean result doesn't guarantee a message is safe: when in doubt, call the company on the number from its own website. Made by Dev Agarwal.</footer>
+<div class="toast" id="toast" hidden role="status"></div>
+</body>
+</html>
